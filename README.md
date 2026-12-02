@@ -13,6 +13,10 @@
 <img src="https://img.shields.io/badge/git-0d0d0d?style=for-the-badge&logo=git&logoColor=B388FF" />
 <img src="https://img.shields.io/badge/vscode-0d0d0d?style=for-the-badge&logo=visualstudiocode&logoColor=B388FF" />
 
+<br><br>
+
+![Metrics](https://github.com/ezbg/ezbg/blob/main/github-metrics.svg)
+
 </div>
 
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:1f0a3d,100:000000&height=120&section=footer" width="100%" />
