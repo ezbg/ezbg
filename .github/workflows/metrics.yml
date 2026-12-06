@@ -14,34 +14,31 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Clean old SVG
-        run: rm -f github-metrics.svg
-
       - uses: lowlighter/metrics@latest
         with:
           token: ${{ secrets.METRICS_TOKEN }}
           user: ezbg
-          filename: /github/workspace/github-metrics.svg
+          filename: github-metrics.svg
           template: classic
           base: header, activity, community, repositories, metadata
+          base_indepth: yes
           config_timezone: Europe/Paris
           repositories_affiliations: owner, collaborator, organization_member
           repositories_forks: yes
           commits_authoring: ezbg
-          plugin_base_indepth: yes
           plugin_languages: yes
           plugin_languages_sections: most-used
           plugin_languages_limit: 0
           plugin_languages_colors: javascript:#F7DF1E, powershell:#5391FE, typescript:#3178C6, python:#3776AB, dockerfile:#2496ED, html:#E34F26, css:#663399, c:#A8B9CC, cpp:#00599C, csharp:#512BD4, java:#ED8B00, rust:#DEA584, go:#00ADD8, php:#777BB4, ruby:#CC342D, swift:#F05138, kotlin:#7F52FF, shell:#4EAA25, sql:#E38C00, lua:#4E78A0, assembly:#6E4C13
-          output_action: none
 
-      - name: Polish SVG & commit
+      - name: Polish SVG & push
         run: |
+          git pull --rebase
           sed -i 's/(including \([0-9]* forks\?\))/- \1/g' github-metrics.svg
           sed -i 's|<rect mask="url(#languages-bar)"|<rect mask="url(#languages-bar)" stroke="#0d1117" stroke-width="2"|g' github-metrics.svg
           sed -i '0,/<svg /s/<svg /<svg style="background-color:#0d1117;border:1px solid #30363d;border-radius:12px;" /' github-metrics.svg
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add github-metrics.svg
-          git diff --staged --quiet || git commit -m "Update metrics"
-          git push
+          git diff --staged --quiet || git commit --amend --no-edit
+          git push --force-with-lease
