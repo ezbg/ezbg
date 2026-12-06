@@ -21,7 +21,25 @@ jobs:
           config_timezone: Europe/Paris
           repositories_affiliations: owner, collaborator, organization_member
           repositories_forks: yes
+          repositories_skipped: ezbg/promo2031
           commits_authoring: ezbg
           plugin_base_indepth: yes
           plugin_languages: yes
           plugin_languages_sections: most-used
+          plugin_languages_limit: 0
+          plugin_languages_colors: javascript:#F7DF1E, typescript:#3178C6, python:#3776AB, powershell:#5391FE, html:#E34F26, css:#663399, c:#A8B9CC, cpp:#00599C, csharp:#512BD4, java:#ED8B00, rust:#DEA584, go:#00ADD8, php:#777BB4, ruby:#CC342D, swift:#F05138, kotlin:#7F52FF, shell:#4EAA25, dockerfile:#2496ED, sql:#E38C00, lua:#4E78A0, assembly:#6E4C13
+          extras_css: |
+            section.repositories h2 {
+              display: flex;
+              align-items: center;
+              gap: 6px;
+            }
+            section.repositories h2 span {
+              font-size: 11px;
+              font-weight: 500;
+              color: #8b949e;
+              background: rgba(110, 118, 129, 0.15);
+              border: 1px solid rgba(110, 118, 129, 0.3);
+              border-radius: 999px;
+              padding: 1px 8px;
+            }
