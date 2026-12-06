@@ -31,13 +31,12 @@ jobs:
           plugin_languages_limit: 0
           plugin_languages_colors: javascript:#F7DF1E, powershell:#5391FE, typescript:#3178C6, python:#3776AB, dockerfile:#2496ED, html:#E34F26, css:#663399, c:#A8B9CC, cpp:#00599C, csharp:#512BD4, java:#ED8B00, rust:#DEA584, go:#00ADD8, php:#777BB4, ruby:#CC342D, swift:#F05138, kotlin:#7F52FF, shell:#4EAA25, sql:#E38C00, lua:#4E78A0, assembly:#6E4C13
           extras_css: |
-            svg { color: #adbac7; }
+            svg { color: #c9d1d9; }
             h1, h2, h3 {
-              color: #f0f6fc;
+              color: #58a6ff;
               letter-spacing: 0.3px;
             }
-            .field svg { fill: #6e7681; }
-            .calendar { filter: grayscale(100%) contrast(1.1); }
+            .field svg { fill: #8b949e; }
 
       - name: Polish SVG & push
         run: |
@@ -49,6 +48,35 @@ jobs:
               svg = f.read()
 
           svg = re.sub(r'\(including ([0-9]+ forks?)\)', r'- \1', svg)
+
+          icon_colors = [
+              (r'Joined GitHub', '#79c0ff'),
+              (r'(Followed|Following)', '#79c0ff'),
+              (r'Contributed to', '#3fb950'),
+              (r'Commits', '#3fb950'),
+              (r'Pull requests reviewed', '#58a6ff'),
+              (r'Pull requests opened', '#a371f7'),
+              (r'Issues opened', '#3fb950'),
+              (r'issue comments', '#d29922'),
+              (r'organizations', '#79c0ff'),
+              (r'(Sponsoring|Sponsors)', '#db61a2'),
+              (r'(Starred|Stargazers)', '#e3b341'),
+              (r'(Watching|Watcher)', '#58a6ff'),
+              (r'license', '#d29922'),
+              (r'Releases', '#ffa657'),
+              (r'Packages', '#79c0ff'),
+              (r'MB used', '#39c5cf'),
+              (r'Forker', '#a371f7'),
+          ]
+
+          def color_icon(match):
+              block = match.group(0)
+              for label, color in icon_colors:
+                  if re.search(label, block):
+                      return block.replace('<svg ', f'<svg style="fill:{color};" ', 1)
+              return block
+
+          svg = re.sub(r'<div class="field\s*">.*?</div>', color_icon, svg, flags=re.DOTALL)
 
           pattern = re.compile(r'<rect mask="url\(#languages-bar\)"[^>]*>')
           rects = []
