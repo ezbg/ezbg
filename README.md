@@ -1,7 +1,5 @@
 <div align="center">
-
-![Metrics](https://github.com/ezbg/ezbg/blob/main/github-metrics.svg)
-
+  <img src="github-metrics.svg" alt="Metrics" />
 </div>
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:1f0a3d,100:000000&height=120&section=footer" width="100%" />
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0d1117,50:1f0a3d,100:2b1055&height=90&section=footer" width="100%" />
