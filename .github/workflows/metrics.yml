@@ -19,5 +19,10 @@ jobs:
           template: classic
           base: header, activity, community, repositories, metadata
           config_timezone: Europe/Paris
+          repositories_affiliations: owner, collaborator, organization_member
+          repositories_forks: yes
+          commits_authoring: ezbg
+          plugin_base_indepth: yes
           plugin_languages: yes
           plugin_languages_sections: most-used
+          plugin_languages_indepth: yes
