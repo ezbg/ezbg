@@ -21,6 +21,7 @@ jobs:
         with:
           token: ${{ secrets.METRICS_TOKEN }}
           user: ezbg
+          filename: /github/workspace/github-metrics.svg
           template: classic
           base: header, activity, community, repositories, metadata
           config_timezone: Europe/Paris
