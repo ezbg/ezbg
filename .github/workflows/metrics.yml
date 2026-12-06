@@ -32,26 +32,28 @@ jobs:
           plugin_languages_limit: 0
           plugin_languages_colors: javascript:#F7DF1E, powershell:#5391FE, typescript:#3178C6, python:#3776AB, dockerfile:#2496ED, html:#E34F26, css:#663399, c:#A8B9CC, cpp:#00599C, csharp:#512BD4, java:#ED8B00, rust:#DEA584, go:#00ADD8, php:#777BB4, ruby:#CC342D, swift:#F05138, kotlin:#7F52FF, shell:#4EAA25, sql:#E38C00, lua:#4E78A0, assembly:#6E4C13
           extras_css: |
-            svg { color: #c9d1d9; }
+            svg { color: #adbac7; }
             .items-wrapper {
-              background: linear-gradient(145deg, #0d1117 0%, #12101f 100%);
-              border-top: 2px solid #7b61ff;
-              border-bottom: 1px solid rgba(88, 166, 255, 0.22);
-              border-left: 1px solid rgba(123, 97, 255, 0.18);
-              border-right: 1px solid rgba(88, 166, 255, 0.18);
-              box-shadow: inset 0 0 24px rgba(123, 97, 255, 0.10);
+              background: linear-gradient(160deg, #0d1117 0%, #11161d 100%);
+              border-top: 2px solid #e6edf3;
+              border-bottom: 1px solid #21262d;
+              border-left: 1px solid #21262d;
+              border-right: 1px solid #21262d;
+              box-shadow: inset 0 1px 20px rgba(255, 255, 255, 0.04);
               clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
               padding: 10px 6px;
               margin: 0;
               box-sizing: border-box;
             }
             h1, h2, h3 {
-              color: #58a6ff;
-              text-shadow: 0 0 6px rgba(88, 166, 255, 0.25);
+              color: #f0f6fc;
+              letter-spacing: 0.3px;
             }
-            .field svg { fill: #8b949e; }
+            .field svg { fill: #6e7681; }
+            .calendar { filter: grayscale(100%) contrast(1.1); }
             .avatar {
-              box-shadow: 0 0 8px rgba(123, 97, 255, 0.5);
+              border: 1px solid #30363d;
+              box-shadow: 0 0 8px rgba(255, 255, 255, 0.15);
             }
 
       - name: Polish SVG & push
