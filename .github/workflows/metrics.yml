@@ -28,12 +28,13 @@ jobs:
           plugin_languages: yes
           plugin_languages_sections: most-used
           plugin_languages_limit: 0
-          plugin_languages_colors: javascript:#F7DF1E, powershell:#7B61FF, typescript:#3178C6, python:#2EA043, dockerfile:#2496ED, html:#E34F26, css:#663399, c:#A8B9CC, cpp:#00599C, csharp:#512BD4, java:#ED8B00, rust:#DEA584, go:#00ADD8, php:#777BB4, ruby:#CC342D, swift:#F05138, kotlin:#7F52FF, shell:#4EAA25, sql:#E38C00, lua:#4E78A0, assembly:#6E4C13
+          plugin_languages_colors: javascript:#F7DF1E, powershell:#5391FE, typescript:#3178C6, python:#3776AB, dockerfile:#2496ED, html:#E34F26, css:#663399, c:#A8B9CC, cpp:#00599C, csharp:#512BD4, java:#ED8B00, rust:#DEA584, go:#00ADD8, php:#777BB4, ruby:#CC342D, swift:#F05138, kotlin:#7F52FF, shell:#4EAA25, sql:#E38C00, lua:#4E78A0, assembly:#6E4C13
           output_action: none
 
       - name: Format fork label & commit
         run: |
           sed -i 's/(including \([0-9]* forks\?\))/- \1/g' github-metrics.svg
+          sed -i 's/<rect mask="url(#languages-bar)"/<rect mask="url(#languages-bar)" stroke="#0d1117" stroke-width="2"/g' github-metrics.svg
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add github-metrics.svg
