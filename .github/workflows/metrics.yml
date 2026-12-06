@@ -36,7 +36,16 @@ jobs:
               color: #58a6ff;
               letter-spacing: 0.3px;
             }
+            h2 svg { fill: #58a6ff; }
             .field svg { fill: #8b949e; }
+            @keyframes barGrow {
+              from { transform: scaleX(0); }
+              to { transform: scaleX(1); }
+            }
+            svg.bar {
+              transform-origin: left center;
+              animation: barGrow 0.8s ease-out forwards;
+            }
 
       - name: Polish SVG & push
         run: |
@@ -69,14 +78,28 @@ jobs:
               (r'Forker', '#a371f7'),
           ]
 
-          def color_icon(match):
+          def style_field(match):
               block = match.group(0)
               for label, color in icon_colors:
                   if re.search(label, block):
-                      return block.replace('<svg ', f'<svg style="fill:{color};" ', 1)
+                      block = block.replace('<svg ', f'<svg style="fill:{color};" ', 1)
+                      break
+
+              if '</svg>' in block:
+                  head, tail = block.split('</svg>', 1)
+                  is_zero = bool(re.search(r'(?<!\d)0(?!\d|\.)|No license preference', tail))
+                  if is_zero:
+                      head = head.replace('<div class="field', '<div style="opacity:0.45;" class="field', 1)
+                  else:
+                      tail = re.sub(
+                          r'\b(\d+(?:\.\d+)?)\b',
+                          r'<span style="color:#f0f6fc;font-weight:600;">\1</span>',
+                          tail,
+                      )
+                  block = head + '</svg>' + tail
               return block
 
-          svg = re.sub(r'<div class="field\s*">.*?</div>', color_icon, svg, flags=re.DOTALL)
+          svg = re.sub(r'<div class="field\s*">.*?</div>', style_field, svg, flags=re.DOTALL)
 
           pattern = re.compile(r'<rect mask="url\(#languages-bar\)"[^>]*>')
           rects = []
