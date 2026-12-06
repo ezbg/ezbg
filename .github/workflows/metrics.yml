@@ -36,7 +36,7 @@ jobs:
               color: #58a6ff;
               letter-spacing: 0.3px;
             }
-            h2 svg { fill: #58a6ff; }
+            h2 svg { fill: #58a6ff !important; }
             .field svg { fill: #8b949e; }
             @keyframes barGrow {
               from { transform: scaleX(0); }
@@ -91,11 +91,13 @@ jobs:
                   if is_zero:
                       head = head.replace('<div class="field', '<div style="opacity:0.45;" class="field', 1)
                   else:
-                      tail = re.sub(
+                      content = tail[:-6]
+                      content = re.sub(
                           r'\b(\d+(?:\.\d+)?)\b',
                           r'<span style="color:#f0f6fc;font-weight:600;">\1</span>',
-                          tail,
+                          content,
                       )
+                      tail = f'<span>{content}</span></div>'
                   block = head + '</svg>' + tail
               return block
 
