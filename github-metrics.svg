@@ -45,19 +45,19 @@ svg.bar {
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 11" width="210" height="16">
                                 <g>
                                     <rect class="day" x="0" y="0" width="11" height="11" fill="#9be9a8" rx="2" ry="2"/>
-                                    <rect class="day" x="15" y="0" width="11" height="11" fill="#216e39" rx="2" ry="2"/>
+                                    <rect class="day" x="15" y="0" width="11" height="11" fill="#30a14e" rx="2" ry="2"/>
                                     <rect class="day" x="30" y="0" width="11" height="11" fill="#9be9a8" rx="2" ry="2"/>
                                     <rect class="day" x="45" y="0" width="11" height="11" fill="#ebedf0" rx="2" ry="2"/>
                                     <rect class="day" x="60" y="0" width="11" height="11" fill="#ebedf0" rx="2" ry="2"/>
                                     <rect class="day" x="75" y="0" width="11" height="11" fill="#9be9a8" rx="2" ry="2"/>
-                                    <rect class="day" x="90" y="0" width="11" height="11" fill="#30a14e" rx="2" ry="2"/>
+                                    <rect class="day" x="90" y="0" width="11" height="11" fill="#40c463" rx="2" ry="2"/>
                                     <rect class="day" x="105" y="0" width="11" height="11" fill="#9be9a8" rx="2" ry="2"/>
                                     <rect class="day" x="120" y="0" width="11" height="11" fill="#9be9a8" rx="2" ry="2"/>
                                     <rect class="day" x="135" y="0" width="11" height="11" fill="#40c463" rx="2" ry="2"/>
-                                    <rect class="day" x="150" y="0" width="11" height="11" fill="#30a14e" rx="2" ry="2"/>
+                                    <rect class="day" x="150" y="0" width="11" height="11" fill="#40c463" rx="2" ry="2"/>
                                     <rect class="day" x="165" y="0" width="11" height="11" fill="#ebedf0" rx="2" ry="2"/>
                                     <rect class="day" x="180" y="0" width="11" height="11" fill="#9be9a8" rx="2" ry="2"/>
-                                    <rect class="day" x="195" y="0" width="11" height="11" fill="#30a14e" rx="2" ry="2"/>
+                                    <rect class="day" x="195" y="0" width="11" height="11" fill="#216e39" rx="2" ry="2"/>
                                 </g>
                             </svg>
                         </div>
@@ -83,7 +83,7 @@ svg.bar {
                             <svg style="fill:#3fb950;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16">
                                 <path fill-rule="evenodd" d="M10.5 7.75a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0zm1.43.75a4.002 4.002 0 01-7.86 0H.75a.75.75 0 110-1.5h3.32a4.001 4.001 0 017.86 0h3.32a.75.75 0 110 1.5h-3.32z"/>
                             </svg><span>
-                            <span style="color:#f0f6fc;font-weight:600;">173</span> Commits
+                            <span style="color:#f0f6fc;font-weight:600;">195</span> Commits
                         </span></div>
                         <div style="opacity:0.45;" class="field">
                             <svg style="fill:#58a6ff;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16">
@@ -233,12 +233,12 @@ svg.bar {
                         <rect x="0" y="0" width="460" height="8" fill="white" rx="5"/>
                     </mask>
                     <rect mask="url(#languages-bar)" x="0" y="0" width="0" height="8" fill="#d1d5da"/>
-                    <rect mask="url(#languages-bar)" stroke="#0d1117" stroke-width="2" x="0.00" y="0" width="141.23" height="8" fill="#f7df1e"/>
-                    <rect mask="url(#languages-bar)" stroke="#0d1117" stroke-width="2" x="141.23" y="0" width="70.95" height="8" fill="#5391fe"/>
-                    <rect mask="url(#languages-bar)" stroke="#0d1117" stroke-width="2" x="212.18" y="0" width="65.93" height="8" fill="#3776ab"/>
-                    <rect mask="url(#languages-bar)" stroke="#0d1117" stroke-width="2" x="278.11" y="0" width="61.05" height="8" fill="#f34b7d"/>
-                    <rect mask="url(#languages-bar)" stroke="#0d1117" stroke-width="2" x="339.16" y="0" width="45.89" height="8" fill="#3178c6"/>
-                    <rect mask="url(#languages-bar)" stroke="#0d1117" stroke-width="2" x="385.06" y="0" width="38.94" height="8" fill="#e34f26"/>
+                    <rect mask="url(#languages-bar)" stroke="#0d1117" stroke-width="2" x="0.00" y="0" width="190.64" height="8" fill="#f7df1e"/>
+                    <rect mask="url(#languages-bar)" stroke="#0d1117" stroke-width="2" x="190.64" y="0" width="61.24" height="8" fill="#5391fe"/>
+                    <rect mask="url(#languages-bar)" stroke="#0d1117" stroke-width="2" x="251.88" y="0" width="53.57" height="8" fill="#3776ab"/>
+                    <rect mask="url(#languages-bar)" stroke="#0d1117" stroke-width="2" x="305.45" y="0" width="49.61" height="8" fill="#f34b7d"/>
+                    <rect mask="url(#languages-bar)" stroke="#0d1117" stroke-width="2" x="355.06" y="0" width="37.29" height="8" fill="#3178c6"/>
+                    <rect mask="url(#languages-bar)" stroke="#0d1117" stroke-width="2" x="392.35" y="0" width="31.65" height="8" fill="#e34f26"/>
                     <rect mask="url(#languages-bar)" stroke="#0d1117" stroke-width="2" x="424.00" y="0" width="12.00" height="8" fill="#4eaa25"/>
                     <rect mask="url(#languages-bar)" stroke="#0d1117" stroke-width="2" x="436.00" y="0" width="12.00" height="8" fill="#C1F12E"/>
                     <rect mask="url(#languages-bar)" stroke="#0d1117" stroke-width="2" x="448.00" y="0" width="12.00" height="8" fill="#2496ed"/>
